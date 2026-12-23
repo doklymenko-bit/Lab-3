@@ -1,0 +1,96 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+// Завдання 1А. If9 — упорядкування двох чисел.
+void task_if9()
+{
+double A, B;
+cout << "If9\nA B = ";
+if (!(cin >> A >> B) || !isfinite(A) || !isfinite(B)) {
+cout << "Invalid input!\n";
+return;
+}
+cout << A << " " << B << endl;
+// Якщо A більше за B, міняємо значення місцями.
+if (A > B) {
+double temp = A;
+A = B;
+B = temp;
+}
+cout << "A = " << A << ", B = " << B << endl;
+}
+// Завдання 1Б. If24 — обчислення функції.
+void task_if24()
+{
+double x, f;
+cout << "If24\nx = ";
+if (!(cin >> x) || !isfinite(x)) {
+cout << "Invalid input!\n";
+return;
+}
+cout << x << endl;
+// Вибір формули залежно від знака аргументу.
+if (x > 0)
+f = 2 * sin(x); // Аргумент синуса в радіанах.
+else
+f = 6 - x;
+cout << "f(x) = " << f << endl;
+}
+// Завдання 2. Geom7 — належність зеленій області.
+void task_geom7()
+{
+double a, x, y;
+cout << "Geom7\na = ";
+// Сторона квадрата має бути додатною.
+if (!(cin >> a) || !isfinite(a) || a <= 0) {
+cout << "Invalid side!\n";
+return;
+}
+cout << a << endl;
+cout << "x y = ";
+if (!(cin >> x >> y) || !isfinite(x) || !isfinite(y)) {
+cout << "Invalid coordinates!\n";
+return;
+}
+cout << x << " " << y << endl;
+// Нормуємо координати відносно сторони a.
+double u = x / a, v = y / a;
+// Ліва половина трикутника над квадратом.
+bool triangle = u >= -0.5 && u <= 0 &&
+v >= 0 && v <= u + 0.5;
+// Квадрат та зовнішня частина вписаного кола.
+bool square = u >= -0.5 && u <= 0.5 &&
+v >= -1 && v <= 0;
+bool outsideCircle = u * u + (v + 0.5) * (v + 0.5)
+>= 0.25;
+// Три зелені ділянки поза колом.
+bool upperLeft = u <= 0 && v >= -0.5;
+bool lowerLeft = u <= 0 && v <= u - 0.5;
+bool lowerRight = u >= 0 && v <= -0.5;
+bool green = triangle || (square && outsideCircle &&
+(upperLeft || lowerLeft || lowerRight));
+// Межі зелених ділянок також належать області.
+if (green)
+cout << "Point belongs to green region.\n";
+else
+cout << "Point does not belong to green region.\n";
+}
+// Завдання 3. Меню вибору завдання.
+int main()
+{
+int menu;
+cout << "1 - If9\n2 - If24\n3 - Geom7\nTask number: ";
+if (!(cin >> menu)) {
+cout << "Invalid input!\n";
+return 0;
+}
+cout << menu << endl;
+// Виклик окремої функції за номером пункту меню.
+switch (menu) {
+case 1: task_if9(); break;
+case 2: task_if24(); break;
+case 3: task_geom7(); break;
+default: cout << "Wrong task! (Only 1, 2, 3)\n";
+}
+return 0;
+}
